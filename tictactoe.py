@@ -5,10 +5,7 @@ Auteurs : Gabriel De Lannes Guerreiro
 Date : 03.12.2026
 Version : 0.1.0
 """
-def main():
- pass
-if __name__ == "__main__":
- main()
+
 
 def afficher_grille(grille):
     print(f" {grille[0]} | {grille[1]} | {grille[2]} ")
@@ -28,3 +25,7 @@ def main():
         selection = input(f"Joueur {joueur} entrez un numéro de case de 1 à 9: ")
         print(f"Vous avez sélectionné {selection}")
         joueur = 2 if joueur == 1 else 1
+
+
+if __name__ == "__main__":
+    main()
