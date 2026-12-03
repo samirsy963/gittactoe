@@ -1,8 +1,8 @@
 """
-Description : 
-Auteurs : Prénom Nom 
- Prénom Nom
-Date : AAAA-MM-JJ
+Description : Apprendre Git
+Auteurs : Gabriel De Lannes Guerreiro
+ Samir Al Bndakji
+Date : 03.12.2026
 Version : 0.1.0
 """
 def main():
