@@ -3,8 +3,10 @@
 Description : Jeu de tic-tac-toe en ligne de commande pour deux joueurs.
 Auteurs     : Samir Al Bndakji, Gabriel De Lannes Guerreiro
 Date        : 2026-12-03
-Version     : 0.2.0
+Version     : 0.3.0
 """
+
+MAX_COUPS = 9
 
 
 def afficher_grille(grille):
@@ -48,30 +50,25 @@ def verifie_victoire(grille, symbole):
     return False
 
 
-def grille_pleine(grille):
-    for case in grille:
-        if case not in {"X", "0"}:
-            return False
-    return True
-
-
 def main():
     print("Bienvenue au Tic-Tac-Toe (2 joueurs) ! Alignez 3 symboles pour gagner.")
     grille = ["1", "2", "3", "4", "5", "6", "7", "8", "9"]
     joueur = 1
+    coups = 0
 
     while True:
         afficher_grille(grille)
         symbole = "X" if joueur == 1 else "0"
         index = demande_position(joueur, grille)
         grille[index] = symbole
+        coups += 1
 
         if verifie_victoire(grille, symbole):
             afficher_grille(grille)
             print(f"Le joueur {joueur} a gagné")
             break
 
-        if grille_pleine(grille):
+        if coups == MAX_COUPS:
             afficher_grille(grille)
             print("Match nul")
             break
