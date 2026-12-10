@@ -3,10 +3,22 @@
 Description : Jeu de tic-tac-toe en ligne de commande pour deux joueurs.
 Auteurs     : Samir Al Bndakji, Gabriel De Lannes Guerreiro
 Date        : 2026-12-03
-Version     : 0.3.0
+Version     : 0.4.0
 """
 
 MAX_COUPS = 9
+
+ALIGNEMENTS_PAR_CASE = {
+    0: [(0, 1, 2), (0, 3, 6), (0, 4, 8)],
+    1: [(0, 1, 2), (1, 4, 7)],
+    2: [(0, 1, 2), (2, 5, 8), (2, 4, 6)],
+    3: [(3, 4, 5), (0, 3, 6)],
+    4: [(3, 4, 5), (1, 4, 7), (0, 4, 8), (2, 4, 6)],
+    5: [(3, 4, 5), (2, 5, 8)],
+    6: [(6, 7, 8), (0, 3, 6), (2, 4, 6)],
+    7: [(6, 7, 8), (1, 4, 7)],
+    8: [(6, 7, 8), (2, 5, 8), (0, 4, 8)],
+}
 
 
 def afficher_grille(grille):
@@ -30,21 +42,8 @@ def demande_position(joueur, grille):
             print("Erreur : veuillez entrer un chiffre valide entre 1 et 9.")
 
 
-def verifie_victoire(grille, symbole):
-    combinaisons = [
-        # Lignes
-        (0, 1, 2),
-        (3, 4, 5),
-        (6, 7, 8),
-        # Colonnes
-        (0, 3, 6),
-        (1, 4, 7),
-        (2, 5, 8),
-        # Diagonales
-        (0, 4, 8),
-        (2, 4, 6),
-    ]
-    for a, b, c in combinaisons:
+def verifie_victoire(grille, symbole, dernier_index):
+    for a, b, c in ALIGNEMENTS_PAR_CASE[dernier_index]:
         if grille[a] == symbole and grille[b] == symbole and grille[c] == symbole:
             return True
     return False
@@ -63,7 +62,7 @@ def main():
         grille[index] = symbole
         coups += 1
 
-        if verifie_victoire(grille, symbole):
+        if verifie_victoire(grille, symbole, index):
             afficher_grille(grille)
             print(f"Le joueur {joueur} a gagné")
             break
